@@ -8,7 +8,7 @@ work,n=re.subn(rb'(\?(\w):\2)\.data(\}\)+\.join\("\+"\))',rb'\1.code\3',rd(T+'te
 s=open('src.html',encoding='utf8').read()
 for k,v in {'LAME':js('/tmp/lame/package/dist/lamejs.iife.js'),'TESS':js(T+'tesseract.js/dist/tesseract.min.js').split('//# sourceMap')[0],
  'CORE':z(rd(T+'tesseract.js-core/tesseract-core-simd-lstm.wasm.js')),'WORK':z(work),
- 'UIG':z(rd('/usr/share/tesseract-ocr/5/tessdata/uig.traineddata')),'DICT':z(rd('dict.txt'))}.items():
+ 'UIG':z(rd('/usr/share/tesseract-ocr/5/tessdata/uig.traineddata')),'KAZ':z(rd('/usr/share/tesseract-ocr/5/tessdata/kaz.traineddata')),'DICT':z(rd('dict.txt'))}.items():
     assert s.count('/*'+k+'*/')==1,k; s=s.replace('/*'+k+'*/',v)
 open('audiokitap.html','w',encoding='utf8').write(s)
 
